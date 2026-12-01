@@ -46,32 +46,18 @@
           >{{ secondLine(amt) }}</span>
         </button>
       </div>
-    </div>
-
-    <!-- Custom Amount Input -->
-    <div>
-      <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-        {{ t('payment.customAmount') }}
-      </label>
-      <div class="relative">
-        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-dark-500">
-          ¥
-        </span>
-        <input
-          type="text"
-          inputmode="decimal"
-          :value="customText"
-          :placeholder="placeholderText"
-          class="input w-full py-3 pl-8 pr-4"
-          @input="handleInput"
-        />
-      </div>
+      <p
+        v-if="filteredAmounts.length === 0"
+        class="mt-2 text-xs text-gray-500 dark:text-dark-400"
+      >
+        {{ t('payment.noQuickAmountAvailable') }}
+      </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RechargeBonusTier } from '@/types/payment'
 import { formatRechargeBonusNumber, quoteRechargeBonus, type RechargeBonusMode } from '@/utils/rechargeBonus'
@@ -105,8 +91,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-
-const customText = ref('')
 
 // 0 = no limit
 const filteredAmounts = computed(() =>
@@ -146,43 +130,7 @@ function secondLine(amt: number): string {
   return t('payment.rechargeBonus.creditedShort', { amount: '¥' + quote.credited.toFixed(2) })
 }
 
-const placeholderText = computed(() => {
-  if (props.min > 0 && props.max > 0) return `${props.min} - ${props.max}`
-  if (props.min > 0) return `≥ ${props.min}`
-  if (props.max > 0) return `≤ ${props.max}`
-  return t('payment.enterAmount')
-})
-
-const AMOUNT_PATTERN = /^\d*(\.\d{0,2})?$/
-
 function selectAmount(amt: number) {
-  customText.value = String(amt)
   emit('update:modelValue', amt)
 }
-
-function handleInput(e: Event) {
-  const input = e.target as HTMLInputElement
-  const val = input.value
-  if (!AMOUNT_PATTERN.test(val)) {
-    input.value = customText.value
-    return
-  }
-  customText.value = val
-  if (val === '') {
-    emit('update:modelValue', null)
-    return
-  }
-  const num = parseFloat(val)
-  if (!isNaN(num) && num > 0) {
-    emit('update:modelValue', num)
-  } else {
-    emit('update:modelValue', null)
-  }
-}
-
-watch(() => props.modelValue, (v) => {
-  if (v !== null && String(v) !== customText.value) {
-    customText.value = String(v)
-  }
-}, { immediate: true })
 </script>
