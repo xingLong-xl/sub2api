@@ -13,8 +13,11 @@
         <ProviderIcon :provider="item.provider" :size="20" />
       </span>
       <div class="flex-1 min-w-0">
-        <div class="text-base font-semibold truncate text-gray-900 dark:text-gray-100">
-          {{ item.name }}
+        <!-- 标题行与 36px 的图标等高并垂直居中，避免标题看起来贴着卡片顶部 -->
+        <div class="flex min-h-9 items-center">
+          <div class="truncate text-base font-semibold text-gray-900 dark:text-gray-100">
+            {{ item.name }}
+          </div>
         </div>
         <div class="mt-0.5 flex flex-wrap items-center gap-1.5 min-w-0">
           <span
