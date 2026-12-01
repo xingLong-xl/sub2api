@@ -13571,7 +13571,8 @@ watch(
 .settings-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  /* 标签栏与下方内容贴在一起，不再留中间空隙 */
+  gap: 0;
   min-height: 0;
 }
 
