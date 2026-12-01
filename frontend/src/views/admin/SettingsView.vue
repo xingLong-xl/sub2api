@@ -13596,6 +13596,8 @@ watch(
     flex: 1 1 auto;
     overflow-y: auto;
     scrollbar-gutter: stable;
+    /* 与标签栏之间留一点呼吸空间，内容滚动到底部边缘时不至于显得生硬 */
+    padding-top: 0.5rem;
     padding-right: 0.25rem;
     margin-right: -0.25rem;
   }
