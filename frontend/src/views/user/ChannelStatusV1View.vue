@@ -1,23 +1,28 @@
 <template>
   <AppLayout>
-    <MonitorHero
-      :overall-status="overallStatus"
-      :interval-seconds="DEFAULT_INTERVAL_SECONDS"
-      :window="currentWindow"
-      :loading="loading"
-      :auto-refresh="autoRefresh"
-      @update:window="handleWindowChange"
-      @refresh="refresh()"
-    />
+    <!-- 桌面端只有卡片区滚动：页头导航与 Hero 固定，滚动条不再从页面最顶部贯穿 -->
+    <div class="status-page">
+      <MonitorHero
+        :overall-status="overallStatus"
+        :interval-seconds="DEFAULT_INTERVAL_SECONDS"
+        :window="currentWindow"
+        :loading="loading"
+        :auto-refresh="autoRefresh"
+        @update:window="handleWindowChange"
+        @refresh="refresh()"
+      />
 
-    <MonitorCardGrid
-      :items="items"
-      :window="currentWindow"
-      :countdown-seconds="countdown"
-      :loading="loading"
-      :detail-cache="detailCache"
-      @card-click="openDetail"
-    />
+      <div class="status-scroll">
+        <MonitorCardGrid
+          :items="items"
+          :window="currentWindow"
+          :countdown-seconds="countdown"
+          :loading="loading"
+          :detail-cache="detailCache"
+          @card-click="openDetail"
+        />
+      </div>
+    </div>
 
     <MonitorDetailDialog
       :show="showDetail"
@@ -171,3 +176,32 @@ onBeforeUnmount(() => {
   if (abortController) abortController.abort()
 })
 </script>
+
+<style scoped>
+.status-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/*
+ * 桌面端把页面固定成一屏高：Hero 与顶部导航不动，只有卡片区滚动。
+ * 高度 = 视口 - 头部(64px 内容 + 1px 下边框) - lg:p-8 的上下内边距(4rem)。
+ * 滚动条因此出现在卡片区右侧，而不是从页面最顶部贯穿下来。
+ */
+@media (min-width: 1024px) {
+  .status-page {
+    height: calc(100dvh - 65px - 4rem);
+  }
+
+  .status-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    /* 滚动条出现时不再挤动卡片布局 */
+    scrollbar-gutter: stable;
+    padding-right: 0.25rem;
+    margin-right: -0.25rem;
+  }
+}
+</style>
