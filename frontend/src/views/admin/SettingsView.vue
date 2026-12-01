@@ -13596,10 +13596,13 @@ watch(
     flex: 1 1 auto;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    /* 与标签栏之间留一点呼吸空间，内容滚动到底部边缘时不至于显得生硬 */
-    padding-top: 0.5rem;
+    /* 顶部留白 + 渐隐遮罩：内容滚到标签栏下沿时自然淡出，不再硬切 */
+    padding-top: 0.75rem;
     padding-right: 0.25rem;
     margin-right: -0.25rem;
+    --settings-fade: 0.75rem;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--settings-fade), #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--settings-fade), #000 100%);
   }
 }
 </style>
