@@ -45,7 +45,7 @@
         </div>
 
         <!-- 滚动区：标签栏固定在它上方，这里只滚表单内容 -->
-        <div class="settings-body">
+        <div ref="settingsBodyRef" class="settings-body">
         <!-- Tab: Security — Admin API Key -->
         <div v-show="activeTab === 'security'" class="space-y-6">
           <!-- Admin API Key Settings -->
@@ -9078,7 +9078,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted, watch } from "vue";
+import { ref, reactive, computed, nextTick, onMounted, watch } from "vue";
 import { listPlatformIds } from "@/constants/platformCatalog";
 import { useI18n } from "vue-i18n";
 import { adminAPI } from "@/api";
@@ -9204,6 +9204,20 @@ type SettingsTab =
   | "email"
   | "backup";
 const activeTab = ref<SettingsTab>("general");
+/** 表单滚动区；切换标签时复位到顶部，避免沿用上一个标签的滚动位置。 */
+const settingsBodyRef = ref<HTMLElement | null>(null);
+
+watch(activeTab, () => {
+  void nextTick(() => {
+    const body = settingsBodyRef.value;
+    if (!body) return;
+    // 桌面端滚动发生在这个容器里；小屏没有固定高度，滚动落在外层 <main>。
+    // 两者都要复位，否则切换标签会沿用上一个标签的滚动位置（常表现为“停在底部”）。
+    body.scrollTop = 0;
+    const main = body.closest("main");
+    if (main) main.scrollTop = 0;
+  });
+});
 const settingsTabs = [
   { key: "general" as SettingsTab, icon: "home" as const },
   { key: "agreement" as SettingsTab, icon: "document" as const },
