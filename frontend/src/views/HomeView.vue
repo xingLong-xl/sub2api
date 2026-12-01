@@ -20,14 +20,18 @@
   >
     <header class="border-b border-gray-200 px-4 py-4 sm:px-6 dark:border-dark-800">
       <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 sm:gap-4">
-        <div class="flex min-w-0 flex-1 items-center gap-3">
+        <router-link
+          to="/home"
+          class="flex min-w-0 flex-1 items-center gap-3"
+          :aria-label="siteName"
+        >
           <img
             :src="siteLogo || '/logo.svg'"
-            alt="Logo"
+            alt=""
             class="h-9 w-9 shrink-0 rounded-lg object-contain"
           />
           <span class="min-w-0 truncate text-base font-semibold">{{ siteName }}</span>
-        </div>
+        </router-link>
         <div class="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">
           <router-link
             v-if="!docUrl"
@@ -125,12 +129,12 @@
     <!-- Header -->
     <header class="relative z-20 px-6 py-4">
       <nav class="mx-auto flex max-w-6xl items-center justify-between">
-        <!-- Logo -->
-        <div class="flex items-center">
+        <!-- Logo（与站名同属一个首页入口） -->
+        <router-link to="/home" class="flex items-center" :aria-label="siteName">
           <div class="h-10 w-10 overflow-hidden rounded-xl shadow-md">
-            <img :src="siteLogo || '/logo.svg'" alt="Logo" class="h-full w-full object-contain" />
+            <img :src="siteLogo || '/logo.svg'" alt="" class="h-full w-full object-contain" />
           </div>
-        </div>
+        </router-link>
 
         <!-- Nav Actions -->
         <div class="flex items-center gap-3">

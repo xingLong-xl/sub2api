@@ -8,25 +8,25 @@
   >
     <!-- Logo/Brand -->
     <div class="sidebar-header" :class="{ 'sidebar-header-collapsed': sidebarCollapsed }">
-      <!-- Custom Logo or Default Logo -->
+      <!-- Logo 与站名共用同一个链接：点哪儿都只算一次跳转 -->
       <router-link
         :to="homePath"
-        class="sidebar-logo flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-glow transition-opacity hover:opacity-80"
+        class="sidebar-home group"
+        :class="{ 'sidebar-home-collapsed': sidebarCollapsed }"
+        :aria-label="siteName"
         @click="handleMenuItemClick(homePath)"
       >
-        <img v-if="settingsLoaded" :src="siteLogo || '/logo.svg'" alt="Logo" class="h-full w-full object-contain" />
+        <span class="sidebar-logo flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-glow transition-opacity group-hover:opacity-80">
+          <img v-if="settingsLoaded" :src="siteLogo || '/logo.svg'" alt="" class="h-full w-full object-contain" />
+        </span>
+        <span class="sidebar-brand" :class="{ 'sidebar-brand-collapsed': sidebarCollapsed }" :aria-hidden="sidebarCollapsed ? 'true' : 'false'">
+          <span class="sidebar-brand-title sidebar-brand-rounded block text-[19px] font-extrabold tracking-tight text-gray-900 transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">
+            {{ siteName }}
+          </span>
+          <!-- Version Badge (admin only) -->
+          <VersionBadge v-if="isAdmin" :version="siteVersion" />
+        </span>
       </router-link>
-      <div class="sidebar-brand" :class="{ 'sidebar-brand-collapsed': sidebarCollapsed }" :aria-hidden="sidebarCollapsed ? 'true' : 'false'">
-        <router-link
-          :to="homePath"
-          class="sidebar-brand-title sidebar-brand-rounded text-[19px] font-extrabold tracking-tight text-gray-900 transition-colors hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
-          @click="handleMenuItemClick(homePath)"
-        >
-          {{ siteName }}
-        </router-link>
-        <!-- Version Badge (admin only) -->
-        <VersionBadge v-if="isAdmin" :version="siteVersion" />
-      </div>
     </div>
 
     <!-- Navigation -->
@@ -1158,6 +1158,20 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* 侧边栏品牌区：logo 与站名在同一个链接内，靠 gap 控制间距 */
+.sidebar-home {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+  transition: gap 0.2s ease;
+}
+
+.sidebar-home-collapsed {
+  gap: 0;
+}
+
 .sidebar-logo {
   flex: 0 0 2.25rem;
   min-width: 2.25rem;
