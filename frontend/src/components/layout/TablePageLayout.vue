@@ -47,7 +47,10 @@ onUnmounted(() => {
 /* 桌面端：Flexbox 布局 */
 .table-page-layout {
   @apply flex flex-col gap-6;
-  height: calc(100vh - 64px - 4rem); /* 减去 header + lg:p-8 的上下padding */
+  /* header 主体 64px 加上它的 1px 下边框 = 65px；lg:p-8 上下各 32px = 4rem。
+     之前少算了那 1px，导致布局比可视区域高 1px，整页始终挂着一根竖向滚动条。 */
+  height: calc(100vh - 65px - 4rem);
+  height: calc(100dvh - 65px - 4rem);
 }
 
 .layout-section-fixed {

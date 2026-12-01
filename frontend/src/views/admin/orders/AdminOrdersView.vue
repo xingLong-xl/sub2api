@@ -1,7 +1,8 @@
 <template>
   <AppLayout>
-    <div class="space-y-4">
-      <!-- Filters -->
+    <!-- 与用户侧订单页一致：筛选、表格、分页三段固定，只有表格区域内部滚动 -->
+    <TablePageLayout>
+      <template #filters>
       <div class="card p-4">
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex-1 sm:max-w-64">
@@ -18,7 +19,9 @@
         </div>
       </div>
 
-      <!-- Table -->
+      </template>
+
+      <template #table>
       <OrderTable :orders="orders" :loading="ordersLoading" show-user>
         <template #actions="{ row }">
           <div class="flex items-center gap-1">
@@ -56,8 +59,12 @@
           </div>
         </template>
       </OrderTable>
+      </template>
+
+      <template #pagination>
       <Pagination v-if="orderPagination.total > 0" :page="orderPagination.page" :total="orderPagination.total" :page-size="orderPagination.page_size" @update:page="handleOrderPageChange" @update:pageSize="handleOrderPageSizeChange" />
-    </div>
+      </template>
+    </TablePageLayout>
 
     <!-- Order Detail Dialog -->
     <BaseDialog :show="showDetailDialog" :title="t('payment.admin.orderDetail')" width="wide" @close="showDetailDialog = false">
@@ -124,6 +131,7 @@ import { extractI18nErrorMessage } from '@/utils/apiError'
 import { formatOrderDateTime } from '@/components/payment/orderUtils'
 import type { PaymentOrder } from '@/types/payment'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import TablePageLayout from '@/components/layout/TablePageLayout.vue'
 import Pagination from '@/components/common/Pagination.vue'
 import BaseDialog from '@/components/common/BaseDialog.vue'
 import Select from '@/components/common/Select.vue'
