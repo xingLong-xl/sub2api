@@ -1,6 +1,6 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-4xl space-y-4">
+    <div class="mx-auto flex min-h-[calc(100dvh-9rem)] max-w-4xl flex-col gap-5">
       <div v-if="loading" class="flex items-center justify-center py-20">
         <div class="h-8 w-8 animate-spin rounded-full border-4 border-primary-500 border-t-transparent"></div>
       </div>
@@ -76,7 +76,7 @@
               />
               <p v-if="amountError" class="mt-2 text-xs text-red-600 dark:text-red-400">{{ amountError }}</p>
             </div>
-            <div v-if="enabledMethods.length >= 1" class="card p-4">
+            <div v-if="enabledMethods.length >= 1" class="card mt-auto p-4">
               <PaymentMethodSelector
                 :methods="methodOptions"
                 :selected="selectedMethod"
