@@ -1,6 +1,6 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-6xl space-y-6">
+    <div class="settings-page mx-auto max-w-6xl">
       <!-- Loading State -->
       <div v-if="loading" class="flex items-center justify-center py-12">
         <div
@@ -9,7 +9,7 @@
       </div>
 
       <!-- Settings Form -->
-      <form v-else @submit.prevent="saveSettings" class="space-y-6" novalidate>
+      <form v-else @submit.prevent="saveSettings" class="settings-form" novalidate>
         <!-- Tab Navigation -->
         <div class="settings-tabs-shell">
           <nav
@@ -44,6 +44,8 @@
           </nav>
         </div>
 
+        <!-- 滚动区：标签栏固定在它上方，这里只滚表单内容 -->
+        <div class="settings-body">
         <!-- Tab: Security — Admin API Key -->
         <div v-show="activeTab === 'security'" class="space-y-6">
           <!-- Admin API Key Settings -->
@@ -9034,6 +9036,8 @@
             }}
           </button>
         </div>
+        </div>
+        <!-- /滚动区 -->
       </form>
 
       <!-- Provider dialogs placed outside the settings form to prevent form submission bubbling -->
@@ -13426,11 +13430,10 @@ watch(
 }
 
 /* ============ 系统设置 Tab 导航 ============ */
+/* 标签栏固定在滚动区之外：不再需要 sticky，也就不会浮在内容上层 */
 .settings-tabs-shell {
-  @apply sticky z-20 -mx-1 rounded-2xl border border-white/80 bg-white/90 p-1.5 backdrop-blur-xl;
-  /* 滚动容器现在是内容区 <main>，顶栏不在其中，因此吸附位置回到 0；
-     之前写 4.75rem 是为了避开 window 滚动时的 64px 顶栏，导致标签栏现在浮在内容中间。 */
-  top: 0;
+  @apply z-20 -mx-1 rounded-2xl border border-white/80 bg-white/90 p-1.5 backdrop-blur-xl;
+  flex-shrink: 0;
   box-shadow:
     0 12px 28px rgb(15 23 42 / 0.07),
     0 1px 0 rgb(255 255 255 / 0.9) inset;
@@ -13543,5 +13546,43 @@ watch(
   box-shadow:
     0 12px 26px rgb(0 0 0 / 0.22),
     0 1px 0 rgb(255 255 255 / 0.08) inset;
+}
+
+/* 桌面端：标签栏固定在顶部，只有表单内容滚动，滚动条出现在内容区右侧 */
+.settings-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 0;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .settings-page {
+    height: calc(100dvh - 65px - 4rem);
+  }
+
+  .settings-form {
+    flex: 1 1 auto;
+  }
+
+  .settings-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding-right: 0.25rem;
+    margin-right: -0.25rem;
+  }
 }
 </style>
