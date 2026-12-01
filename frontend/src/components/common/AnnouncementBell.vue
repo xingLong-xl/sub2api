@@ -437,9 +437,8 @@ async function markAsReadAndClose(id: number) {
 }
 
 
-// An announcement body can link to the group QR code with ?announcements=group.
-// Inside the dialog that link only switches the tab: navigating away would close
-// the notification centre the reader is already looking at.
+// 公告正文里可能带 ?announcements=group 的链接，用于指向群二维码。
+// 在弹窗内点击这类链接只切换标签页：一旦真的跳转，用户正在看的通知中心会被关掉。
 const ANNOUNCEMENT_LINK_PARAM = 'announcements'
 const GROUP_TAB_LINK_VALUES = ['group', 'qr', 'announcement']
 
@@ -448,7 +447,7 @@ function linkParamValue(raw: string | null): string {
 }
 
 function handleMarkdownLinkClick(event: MouseEvent) {
-  // Leave modified clicks and middle clicks to the browser/new tab.
+  // 带修饰键的点击、中键点击交给浏览器，保留“新标签页打开”的行为。
   if (event.defaultPrevented || event.button !== 0) return
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const anchor = (event.target as HTMLElement | null)?.closest?.('a[href]')
