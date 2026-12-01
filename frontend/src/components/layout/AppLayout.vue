@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-dark-950">
+  <div class="h-screen h-dvh overflow-hidden bg-gray-50 dark:bg-dark-950">
     <!-- Background Decoration -->
     <div class="pointer-events-none fixed inset-0 bg-mesh-gradient"></div>
 
@@ -8,14 +8,14 @@
 
     <!-- Main Content Area -->
     <div
-      class="relative min-h-screen transition-all duration-300"
+      class="relative flex h-screen h-dvh flex-col transition-all duration-300"
       :class="[sidebarCollapsed ? 'lg:ml-[72px]' : 'lg:ml-64']"
     >
       <!-- Header -->
       <AppHeader />
 
-      <!-- Main Content -->
-      <main class="p-4 md:p-6 lg:p-8">
+      <!-- Main Content：页面在此区域内滚动，滚动条不会再从顶部导航处贯穿下来 -->
+      <main class="min-h-0 flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
         <slot />
       </main>
     </div>
