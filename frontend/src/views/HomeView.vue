@@ -105,6 +105,7 @@
   <!-- Default Home Page -->
   <div
     v-else
+    data-testid="default-home"
     class="relative flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 via-primary-50/30 to-gray-100 dark:from-dark-950 dark:via-dark-900 dark:to-dark-950"
   >
     <!-- Background Decorations -->
