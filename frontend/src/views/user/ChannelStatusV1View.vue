@@ -182,6 +182,11 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
+}
+
+.status-scroll {
+  min-width: 0;
 }
 
 /*
@@ -198,10 +203,10 @@ onBeforeUnmount(() => {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     /* 滚动条出现时不再挤动卡片布局 */
     scrollbar-gutter: stable;
     padding-right: 0.25rem;
-    margin-right: -0.25rem;
   }
 }
 </style>
