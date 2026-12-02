@@ -1,9 +1,17 @@
 <template>
-  <section class="py-3 md:py-4">
-    <div class="flex items-center justify-end gap-3 flex-wrap">
+  <section class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+    <span
+      class="inline-flex items-center gap-2 text-sm font-medium"
+      :class="overallChipClass"
+    >
+      <span class="h-2 w-2 rounded-full" :class="overallDotClass"></span>
+      {{ overallLabel }}
+    </span>
+
+    <div class="flex flex-wrap items-center gap-2">
       <div
         role="tablist"
-        class="inline-flex p-0.5 rounded-xl bg-gray-100 dark:bg-dark-800 border border-gray-200/60 dark:border-dark-700/60 text-xs"
+        class="inline-flex rounded-lg border border-gray-200/70 bg-gray-100 p-0.5 text-xs dark:border-dark-700 dark:bg-dark-800"
       >
         <button
           v-for="opt in windowOptions"
@@ -20,17 +28,6 @@
           {{ opt.label }}
         </button>
       </div>
-
-      <span
-        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase"
-        :class="overallChipClass"
-      >
-        <span
-          class="w-1.5 h-1.5 rounded-full mr-1.5"
-          :class="overallDotClass"
-        ></span>
-        {{ overallLabel }}
-      </span>
 
       <button
         type="button"
@@ -96,10 +93,10 @@ const overallLabel = computed(() => t(`channelStatus.overall.${props.overallStat
 const overallChipClass = computed(() => {
   switch (props.overallStatus) {
     case 'operational':
-      return 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300'
+      return 'text-green-700 dark:text-green-300'
     case 'degraded':
     default:
-      return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-300'
+      return 'text-yellow-700 dark:text-yellow-300'
   }
 })
 
